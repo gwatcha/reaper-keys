@@ -1,0 +1,92 @@
+In examples, &Return, &Esc, and &Space means pressing respective keys without
+typing & first.
+C-x for any x means Ctrl+x, e.g. C-m means Ctrl-m.
+M-x for any x means Alt+x, e.g. M-c means Alt-m. These two compose,
+CM-a mean Ctrl-Alt-a.
+
+GUI
+
+Reaper keys has two graphical windows. Feedback window 
+
+Configuration
+
+If you want to add new actions, see internal/definitions/actions.lua.
+If you want to add or change keybindings, see internal/definitions/bindings.lua.
+If you want to change settings, see internal/definitions/config.lua.
+
+Navigation
+
+ Navigating tracks
+ Navigating timeline
+
+Items and takes
+ Selecting items
+ Operating on takes
+
+
+Playing and recording
+
+Modes
+
+Reaper keys has Normal, Visual, and Visual Track modes. Each mode changes how
+actions work and compose. Normal is the default mode. Return to Normal mode from
+other modes by pressing &Esc.
+Enter Visual mode by pressing "v". Enter Visual Track mode by pressing "V".
+
+Macros
+
+A macro is a sequence of actions you can record and execute. Macros are stored
+globally and persist Reaper's restart. Start recording a macro with "," followed
+by an arbitrary key (a register). Stop recording with ",". Play the macro with
+"@" followed by a register. You can prefix "@" with a number N to repeat the
+macro N times.
+
+    -- Macro a that inserts 2 midi items on selected track start
+    ,a o &Return 0 im l im ,
+    -- Play macro a
+    @a
+    -- Play macro a 2 times
+    2@a &Return
+
+Marks
+
+A mark is a reference to a project's location. Marks are stored in the project
+and persist Reaper restart. Store a mark with "m" followed by an arbitrary key
+(a register). This saves track selection, time selection, and edit cursor
+position.
+
+In Normal mode, this also creates a visible marker.
+In Visual mode, this also creates a visible region.
+In Visual Track mode nothing is created apart from the mark itself.
+
+"`" followed by a register restores edit cursor position.
+"'" followed by a register restores track selection.
+"~" followed by a register restores timeline selection.
+"C-'" followed by a registed deleted the mark.
+
+    -- Default mode is Normal, this creates a marker
+    ma "marker a
+    2l mb "marker b
+    -- Move to mark a
+    `a
+    -- Create mark c in Visual mode. This creates a visual region
+    v5l mc
+    -- Select track 2 via mark a
+    l 'a
+    -- Also select track 1
+    Vk
+    -- Restore timeline selection. This selects only track 2
+    ~a
+    -- Delete mark a
+    &ctrl+apostrophe a
+
+Controlling Reaper GUI
+Snapshots
+Notes
+FX
+Undo
+Options
+Automation and envelopes
+Freezing
+Envelopes
+Project

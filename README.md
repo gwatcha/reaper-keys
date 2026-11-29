@@ -60,22 +60,6 @@ commands.
 
 <a href="https://ibb.co/64Md00Z"><img src="https://i.ibb.co/64Md00Z/visual-mode.gif" alt="visual-mode" border="0" /></a>
 
-### Macros
-
-Macros are a way to save a sequence of commands, and play them back later.
-
-To record a macro, enter `q` and an arbitrary character to specify the `register` that the
-macro will save into. Then, perform a series of actions, and finish recording by pressing
-`q`.
-
-<a href="https://ibb.co/z7zsS81"><img src="https://i.ibb.co/z7zsS81/macro-rec.gif"
-alt="macro-rec" border="0" /></a>
-
-You may play it back by entering `@` and the character you specified earlier. Optionally,
-prefix it with a number to indicate the number of repetitions.
-
-<a href="https://ibb.co/884T1fR"><img src="https://i.ibb.co/884T1fR/macro-play.gif" alt="macro-play" border="0" /></a>
-
 ## Some ideas to start with
 
 ```
@@ -132,16 +116,6 @@ filter.
 
 If you're stuck in a state you don't know how to get out of, you can press `<ESC>` to
 reset back to normal.
-
-Also, if your key press is not being detected, try unfocusing the feedback window.
-
-## Tweaking
-
-```
-internal/definitions/actions.lua -> add actions
-internal/definitions/bindings.lua -> add or customise key bindings
-internal/definitions/config.lua -> change GUI settings
-```
 
 ## Contributing
 
