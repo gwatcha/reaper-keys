@@ -1,0 +1,3 @@
+Reaper keys's keymap is generated dynamically.
+Run Scripts/install-reaper-keys.lua to finish the installation.
+If you're updating the package, you don't need to do anything.

@@ -48,14 +48,6 @@ function feedback.displayCompletions(future_entries)
     end
 end
 
-local startup_msg =
-    "Hello from inside Reaper Keys! I see the feedback window just opened... " ..
-    "Here are some things I have been told to tell you:\n" ..
-    "- If the feedback window is focused and not docked, I can't hear keys being pressed, be sure to unfocus it.\n" ..
-    "- Press <CM-x> (Ctrl + Alt + x) to open up a keybinding menu.\n" ..
-    "- Everything you need to configure reaper-keys is in REAPER/Scripts/reaper-keys/internal/definitions/\n" ..
-    "- If you would like to hide this message, set the option in internal/definitions/config.lua\n" ..
-    "\t Your mother loves you"
 local feedback_view = nil
 
 function feedback.update()
@@ -71,10 +63,6 @@ function feedback.update()
 
     feedback_view = FeedbackView:new()
     feedback_view:open()
-
-    if config.show_start_up_message then
-        reaper.ShowMessageBox(startup_msg, "Reaper Keys Open Message", 1)
-    end
 
     model.setKeys({ open = true })
 
