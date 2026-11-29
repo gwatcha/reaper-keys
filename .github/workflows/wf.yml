@@ -1,10 +1,9 @@
-name: workflow
+name: tests
 on: push
 jobs:
- build:
+ test:
   runs-on: ubuntu-latest
   steps:
-  - uses: actions/checkout@v2
   - uses: awalsh128/cache-apt-pkgs-action@latest
     with: { packages: xdotool, version: 1.0 }
   - uses: actions/checkout@v4

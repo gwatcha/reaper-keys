@@ -1,8 +1,9 @@
--- @description reaper-keys: map keystroke combinations to actions like in vim
--- @version 2.0.0-a21
+-- @description reaper-keys: map key combinations to actions like in vim
+-- @version 2.0.0-a22
 -- @author gwatcha
 -- @links
 --   GitHub repository https://github.com/gwatcha/reaper-keys
+--   Codeberg repository https://codeberg.org/myrrc/reaper-keys
 -- @provides
 --   ../internal/**/*
 --   ../vendor/**/*
@@ -120,7 +121,8 @@ end
 
 local function concat_path(...) return table.concat({ ... }, package.config:sub(1, 1)) end
 
-local keymap_dir = concat_path(reaper.GetResourcePath(), 'KeyMaps')
+local resource_path = reaper.GetResourcePath()
+local keymap_dir = concat_path(resource_path, 'KeyMaps')
 local keymap_path = concat_path(keymap_dir, 'reaper-keys.ReaperKeyMap')
 reaper.RecursiveCreateDirectory(keymap_dir, 0)
 local keymap = io.open(keymap_path, "w")
@@ -153,7 +155,20 @@ for section_name, section_id in pairs(sections) do
 end
 
 local action_str = version >= 7. and "shortcuts/custom actions, import all sections" or ""
-reaper.MB("Installation finished, now import reaper-keys.ReaperKeyMap:\n\t" ..
-    "Actions list > Key Map > Import " .. action_str .. "\n" ..
-    "WARNING: this will overwrite ALL your keybindings",
-    "Installation finished", 0)
+
+local definitions_path =
+    concat_path(
+        concat_path(
+            concat_path(
+                concat_path(resource_path, 'Scripts'),
+            'reaper-keys'),
+        'internal'),
+    'definitions')
+local msg = "To finish installation, import reaper-keys.ReaperKeyMap from here:\n " ..
+    keymap_path ..
+    "\n\nActions > Show action list, then Key Map > Import " .. action_str .. "\n" ..
+    "WARNING: this will overwrite ALL of your keybindings.\n\n" ..
+    "Then you can press <CM-x> (Ctrl + Alt + x) to open up a keybinding menu.\n" ..
+    "Everything you need to configure reaper-keys is here:\n " .. definitions_path ..
+    "\nYour mother loves you"
+reaper.MB(msg, "Installation finished", 0)

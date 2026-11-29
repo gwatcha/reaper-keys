@@ -1,0 +1,6 @@
+NAME "reaper-keys"
+AUTHOR "gwatcha"
+VERSION "2.0.0-a22"
+URL "https://github.com/gwatcha/reaper-keys"
+INFO "reaper-package-info-notes.txt"
+NO_OVERWRITE Scripts/reaper-keys/internal/definitions/*
