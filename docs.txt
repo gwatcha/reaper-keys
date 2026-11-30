@@ -58,8 +58,8 @@ macro N times.
 =Mark
 
 A mark is a reference to a project's location. Marks are stored in the project
-and survive Reaper restart. Store a mark with "m" followed by an arbitrary key
-(a register). This saves track selection, time selection, and edit cursor
+file and survive Reaper restart. Store a mark with "m" followed by an arbitrary
+key (a register). This saves track selection, time selection, and edit cursor
 position.
 
 In Normal mode, this also creates a visible marker.
@@ -69,11 +69,11 @@ In Visual Track mode nothing is created apart from the mark itself.
 "`" followed by a register restores edit cursor position.
 "'" followed by a register restores track selection.
 "~" followed by a register restores timeline selection.
-"C-'" followed by a registed deleted the mark.
+"C-'" followed by a register delets a mark.
 
     -- Default mode is Normal, this creates a marker
-    ma "marker a
-    2l mb "marker b
+    ma
+    2l mb
     -- Move to mark a
     `a
     -- Create mark c in Visual mode. This creates a visual region
@@ -85,7 +85,7 @@ In Visual Track mode nothing is created apart from the mark itself.
     -- Restore timeline selection. This selects only track 2
     ~a
     -- Delete mark a
-    &ctrl+apostrophe a
+    C-' a
 
 Controlling Reaper GUI
 Snapshots
