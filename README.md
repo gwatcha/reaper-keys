@@ -12,12 +12,11 @@ Pros:
 
 ## Installation
 
-1.Install [SWS](https://sws-extension.org/) by hand or from ReaTeam Extensions.
+1. Install [SWS](https://sws-extension.org/) by hand or from ReaTeam Extensions.
 2. Add `https://raw.githubusercontent.com/gwatcha/reaper-keys/master/index.xml
   to Reapack
-3. (Reaper 7.68+) Alternatively, download a .ReaperPkg from
-  [Releases](https://github.com/gwatcha/reaper-keys/releases) (Releases >
-  Assets).
+3. (Reaper 7.68+) Alternatively, download a
+   [.ReaperPkg](https://github.com/gwatcha/reaper-keys/releases/latest/download/reaper-keys.ReaperPkg)
 
 ## Features
 ### Bind key sequences
