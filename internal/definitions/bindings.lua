@@ -59,7 +59,6 @@ local global = { -- applies both to main and midi
         ["<CM-x>"] = "ShowBindingList",
         ["<ESC>"] = "Reset",
         ["<S-<ESC>>"] = "ClearTimeSelection",
-
         ["<return>"] = "StartStop",
         ["tt"] = "PlayFromTimeSelectionStart",
         ["<C-T>"] = "PlayAndSkipTimeSelection",
@@ -95,7 +94,6 @@ local global = { -- applies both to main and midi
         ["<CM-f>"] = "MidiLearnLastTouchedFxParam",
         ["<CM-m>"] = "ModulateLastTouchedFxParam",
         ["<C-m>"] = "TapTempo",
-
         ['"'] = { "+snapshots", {
             ["j"] = "RecallNextSnapshot",
             ["k"] = "RecallPreviousSnapshot",
@@ -409,7 +407,6 @@ local main = {
         ["?"] = "MatchedTrackBackward",
         ["n"] = "NextTrackMatchForward",
         ["N"] = "NextTrackMatchBackward",
-        [":"] = "TrackWithNumber",
         ["j"] = "NextTrack",
         ["k"] = "PrevTrack",
         ["<C-b>"] = "Prev10Track",

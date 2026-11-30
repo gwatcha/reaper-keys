@@ -1,39 +1,46 @@
 In examples, &Return, &Esc, and &Space means pressing respective keys without
 typing & first.
-C-x for any x means Ctrl+x, e.g. C-m means Ctrl-m.
-M-x for any x means Alt+x, e.g. M-c means Alt-m. These two compose,
-CM-a mean Ctrl-Alt-a.
+C-x for any x means Ctrl-x, e.g. C-m is Ctrl-m.
+M-x for any x means Alt-x, e.g. M-c is Alt-m. These two compose,
+CM-a is Ctrl-Alt-a.
 
-GUI
+=Configuration
 
-Reaper keys has two graphical windows. Feedback window 
+If you want to add new actions, see internal/definitions/actions.lua
+If you want to add or change key bindings, see internal/definitions/bindings.lua
+If you want to change settings, see internal/definitions/config.lua
 
-Configuration
+=GUI
 
-If you want to add new actions, see internal/definitions/actions.lua.
-If you want to add or change keybindings, see internal/definitions/bindings.lua.
-If you want to change settings, see internal/definitions/config.lua.
+Reaper keys has two graphical windows. Feedback window, visible at bottom unless
+undocked, shows current key binding and completion options as well as some
+meta-information: what macro is recorded, in what mode are you.
 
-Navigation
+Binding list window, opened by pressing "CM-x", shows you available key bindings
+and a way to filter them by context, mode, or action sequence.
 
- Navigating tracks
- Navigating timeline
+=Context
 
-Items and takes
- Selecting items
- Operating on takes
+There are three action contexts: Main, Midi, and Global. If an action can be
+executed only when you're in MIDI editor, it has a Midi context. An example is
+InsertNote ("a"). If an action can be executed everywhere except MIDI editor, it
+has a Main context. An example is LastTrack ("G"). If an action can be executed
+everywhere, it has a global context. An example is Pause ("F").
+
+=Mode
+
+There are three modes: Normal, Visual, and Visual Track. Each mode changes how
+actions work and compose. Normal is the default mode. Return to Normal from
+other modes by pressing &Esc. Enter Visual mode by pressing "v". Visual mode
+lets you change project's timeline items, vertical axis. Enter Visual Track mode
+by pressing "V". Visual Track mode lets you change project's tracks, horisontal
+axis.
+
+=Action sequence
 
 
-Playing and recording
 
-Modes
-
-Reaper keys has Normal, Visual, and Visual Track modes. Each mode changes how
-actions work and compose. Normal is the default mode. Return to Normal mode from
-other modes by pressing &Esc.
-Enter Visual mode by pressing "v". Enter Visual Track mode by pressing "V".
-
-Macros
+=Macro
 
 A macro is a sequence of actions you can record and execute. Macros are stored
 globally and persist Reaper's restart. Start recording a macro with "," followed
@@ -48,10 +55,10 @@ macro N times.
     -- Play macro a 2 times
     2@a &Return
 
-Marks
+=Mark
 
 A mark is a reference to a project's location. Marks are stored in the project
-and persist Reaper restart. Store a mark with "m" followed by an arbitrary key
+and survive Reaper restart. Store a mark with "m" followed by an arbitrary key
 (a register). This saves track selection, time selection, and edit cursor
 position.
 
@@ -90,3 +97,11 @@ Automation and envelopes
 Freezing
 Envelopes
 Project
+MIDI
+Navigation
+ Navigating tracks
+ Navigating timeline
+Items and takes
+ Selecting items
+ Operating on takes
+Playing and recording

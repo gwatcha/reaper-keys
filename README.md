@@ -1,27 +1,23 @@
-# Reaper keys
+Reaper keys is an extension for [Reaper](https://www.reaper.fm/) that provides a
+new action mapping system based on key sequences instead of key chords. The
+system is similar to [vim](http://www.vim.org) and by default comes with
+vim-like bindings.
 
-<p align="center"><img src="https://i.ibb.co/QHrVqNK/reaper-keys.png" alt="reaper-keys" border="0" /></p>
-
-Reaper keys is an extension for the [REAPER DAW](https://www.reaper.fm/) that provides a
-new action mapping system based on key sequences instead of key chords. The system is
-similar to [Vim](https://en.wikipedia.org/wiki/Vim_%28text_editor%29), a modal text
-editor, and by default comes with vim-like bindings.
-
-Click [here](https://youtu.be/ChuZswEfQuo) for a very outdated and low quality demo for v1 or jump
-to [examples](#some-ideas-to-start-with).
-
-## Pros
+Pros:
 
 - Save a couple minutes per hour
 - Develop arthritis at 60 instead of 40
 - Reduce mouse usage
 - Increase maximum bandwidth between your brain and your project
-- A structure for Reaper's giant bag of actions
 
 ## Installation
 
-- Add `https://raw.githubusercontent.com/gwatcha/reaper-keys/master/index.xml` to Reapack.
-- Install [SWS](https://sws-extension.org/) by hand or from ReaTeam Extensions.
+1.Install [SWS](https://sws-extension.org/) by hand or from ReaTeam Extensions.
+2. Add `https://raw.githubusercontent.com/gwatcha/reaper-keys/master/index.xml
+  to Reapack
+3. (Reaper 7.68+) Alternatively, download a .ReaperPkg from
+  [Releases](https://github.com/gwatcha/reaper-keys/releases) (Releases >
+  Assets).
 
 ## Features
 ### Bind key sequences

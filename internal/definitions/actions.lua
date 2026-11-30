@@ -749,7 +749,6 @@ return {
     TrackToggleSolo = 40281,
     TrackToggleSoloDefeat = 41199,
     TrackToggleMute = 40280,
-    TrackWithNumber = movements.trackWithNumber,
     TrimItemLeftEdge = 41305,
     TrimItemRightEdge = 41311,
     TrimSelectedNoteLeftEdgeToEditCursor = 40790,
