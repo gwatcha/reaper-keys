@@ -1,13 +1,13 @@
-name: release
-on: { tags: ['v*'] }
+name: reaperpkg
+on: { release: { types: [published] } }
+permissions: { contents: write }
 jobs:
- release:
+ reaperpkg:
   runs-on: ubuntu-latest
   steps:
   - uses: actions/checkout@v4
   - run: ./build-reaperpkg
-  - uses: ncipollo/release-action@v1
-    with:
-      artifacts: reaper-keys.ReaperPkg
-      artifactErrorsFailBuild: true
-      generateReleaseNotes: true
+  - run: gh release upload "$TAG" reaper-keys.ReaperPkg
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name }}
