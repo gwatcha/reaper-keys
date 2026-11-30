@@ -1,17 +1,12 @@
 #!/bin/sh
-mkdir -p reapkg/Scripts/reaper-keys
-
-cp Scripts/install-reaper-keys.lua reapkg/Scripts
-cp reaper-package-info*.txt reapkg/
-
 base='reapkg/Scripts/reaper-keys'
+mkdir -p $base
 for file in $(find internal -type f) $(find vendor -type f); do
     mkdir -p $base/$(dirname $file)
     cp $file $base/$file
 done
 
-cd reapkg
-zip -r reaper-keys.zip .
-mv reaper-keys.zip ../reaper-keys.ReaperPkg
-cd ..
+cp -r Scripts/ docs.txt reaper-package-info*.txt reapkg/
+
+(cd reapkg && zip -r ../reaper-keys.ReaperPkg .)
 rm -fr reapkg
