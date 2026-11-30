@@ -9,4 +9,4 @@ jobs:
   - uses: actions/checkout@v4
   - run: ./build-reaperpkg
   - uses: actions/upload-artifact@v4
-    with: { path: reaper-keys.ReaperPkg }
+    with: { name: reaper-keys.ReaperPkg, path: reaper-keys.ReaperPkg }
