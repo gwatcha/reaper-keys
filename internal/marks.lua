@@ -101,7 +101,7 @@ function marks.save(register)
         if not ok then break end
         all_marks[register] = mark
     end
-    log.trace(("new Marks State: %s"):format(serpent.block(all_marks, { comment = false })))
+    log.debug(("new Marks State: %s"):format(serpent.block(all_marks, { comment = false })))
 end
 
 ---@param register string

@@ -69,11 +69,7 @@ end
 
 function gui_utils.styled_draw(text, text_preset, color)
     Font.set(text_preset)
-    if color then
-        Color.set(color)
-        log.warn("No color passed for styled draw when drawing: " .. text)
-    end
-
+    if color then Color.set(color) end
     gfx.drawstr(text)
 end
 
