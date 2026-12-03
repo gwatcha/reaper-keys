@@ -1,27 +1,23 @@
-# Reaper keys
+Reaper keys is an extension for [Reaper](https://www.reaper.fm/) DAW that
+provides a new action mapping system based on key sequences instead of key
+chords. The system is similar to [vim](http://www.vim.org) and by default comes
+with vim-like bindings.
 
-<p align="center"><img src="https://i.ibb.co/QHrVqNK/reaper-keys.png" alt="reaper-keys" border="0" /></p>
-
-Reaper keys is an extension for the [REAPER DAW](https://www.reaper.fm/) that provides a
-new action mapping system based on key sequences instead of key chords. The system is
-similar to [Vim](https://en.wikipedia.org/wiki/Vim_%28text_editor%29), a modal text
-editor, and by default comes with vim-like bindings.
-
-Click [here](https://youtu.be/ChuZswEfQuo) for a very outdated and low quality demo for v1 or jump
-to [examples](#some-ideas-to-start-with).
-
-## Pros
+Pros:
 
 - Save a couple minutes per hour
 - Develop arthritis at 60 instead of 40
 - Reduce mouse usage
 - Increase maximum bandwidth between your brain and your project
-- A structure for Reaper's giant bag of actions
 
-## Installation
+Installation:
 
-- Add `https://raw.githubusercontent.com/gwatcha/reaper-keys/master/index.xml` to Reapack.
-- Install [SWS](https://sws-extension.org/) by hand or from ReaTeam Extensions.
+1. Install [SWS](https://sws-extension.org) by hand, via Reapack from ReaTeam
+   Extensions, or with .ReaperPkg.
+2. Add `https://raw.githubusercontent.com/gwatcha/reaper-keys/master/index.xml`
+   to Reapack.
+3. (Reaper 7.86+) Alternatively, download a
+   [.ReaperPkg](https://github.com/gwatcha/reaper-keys/releases/latest/download/reaper-keys.ReaperPkg).
 
 ## Features
 ### Bind key sequences
@@ -59,22 +55,6 @@ before executing a timeline action, or just want to extend the time selection us
 commands.
 
 <a href="https://ibb.co/64Md00Z"><img src="https://i.ibb.co/64Md00Z/visual-mode.gif" alt="visual-mode" border="0" /></a>
-
-### Macros
-
-Macros are a way to save a sequence of commands, and play them back later.
-
-To record a macro, enter `q` and an arbitrary character to specify the `register` that the
-macro will save into. Then, perform a series of actions, and finish recording by pressing
-`q`.
-
-<a href="https://ibb.co/z7zsS81"><img src="https://i.ibb.co/z7zsS81/macro-rec.gif"
-alt="macro-rec" border="0" /></a>
-
-You may play it back by entering `@` and the character you specified earlier. Optionally,
-prefix it with a number to indicate the number of repetitions.
-
-<a href="https://ibb.co/884T1fR"><img src="https://i.ibb.co/884T1fR/macro-play.gif" alt="macro-play" border="0" /></a>
 
 ## Some ideas to start with
 
@@ -122,74 +102,3 @@ If you want to adjust item volume:
 <C+<Space>> # show mixer (for visual feedback)
 10<C-J>     # -10db volume for track
 ```
-
-## Help
-
-Enter `<CM-x> (Ctrl + Alt + x)` to show a list of available bindings you can search and
-filter.
-
-<a href="https://ibb.co/hdd7HrH"><img src="https://i.ibb.co/hdd7HrH/binding-list.gif" alt="binding-list" border="0" /></a>
-
-If you're stuck in a state you don't know how to get out of, you can press `<ESC>` to
-reset back to normal.
-
-Also, if your key press is not being detected, try unfocusing the feedback window.
-
-## Tweaking
-
-```
-internal/definitions/actions.lua -> add actions
-internal/definitions/bindings.lua -> add or customise key bindings
-internal/definitions/config.lua -> change GUI settings
-```
-
-## Contributing
-
-When cloning the repository, it's beneficial to only include the history from
-commit following v2.0 release (250kB vs. 99mB git folder size).
-
-```
-git clone https://github.com/gwatcha/reaper-keys --shallow-since="2024-05-22"
-```
-
-### Running tests
-
-For running tests locally you'd need some Linux distribution with X11 and `xdotool`.
-
-```sh
-cd tests;
-chmod +x prepare copy-configs test
-
-./prepare # This will create a local Reaper installation
-./copy-configs # This will make current instance of reaper-keys testable
-./test # This will run every test and compare with reference projects
-./test ololo.rks # This will run one test only
-./test ololo.rks -s # This will run test in slow mode, not removing the output file
-```
-
-If you don't use X11 you can have a look at `.github/workflows/wf.yml` to see how x11 is
-emulated with Xvfb.
-
-### Writing tests
-
-Each test is just a sequence of keys you press to achieve some result. One notable exception is
-a hotkey or a special key like "Return" (Enter) or "Backspace". In that case, prefix line with
-`&` and enter the key combination after, like `&Return`.
-
-Project files documentation: https://github.com/ReaTeam/Doc/blob/master/State%20Chunk%20Definitions
-
-### Reporting performance issues
-
-1. Download "Lua profiler" from ReaTeam Scripts and "ReaImGui" from ReaTeam Extensions via
-ReaPack.
-2. Change "profile" to "true" in internal/definitions/config.lua
-3. In Reaper, click Actions > Running script > rk.lua > Terminate instances. There may be
-no "Running script", then just skip this step.
-4. Press any key. A profiler window will open.
-5. Click "Acquisition > Stop" in the profiler window after you're done
-6. Click "Copy to clipboard". Paste in a GitHub issue.
-7. When you're done, change "profile" back to false and repeat (3)
-
-## Further Information
-
-Check out the [documentation](https://gwatcha.github.io/reaper-keys) to learn more.

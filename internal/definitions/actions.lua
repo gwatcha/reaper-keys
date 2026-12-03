@@ -20,13 +20,15 @@ local lib = {
 ---@field prefixedRepetitions? number Repetitions supplied by user
 ---@field setTrackSelection? boolean
 ---@field setTimeSelection? boolean
----@field registerAction? boolean A (mark) function that operates on a register, a single character, passed as argument
+---@field registerAction? boolean A (mark) function that operates on a
+--  register. A single character, passed as argument
 ---@field register? string Register for registerAction
 ---@field midiCommand? boolean
 ---@field toTrack? boolean Special case for toTrack function
 ---@alias Action ActionPart | ActionTable
 
--- Here are some predefined commands that you can use in bindings.lua e.g to map
+-- Here are some predefined commands that you can use in bindings.lua to map
+-- key bindings to named action instead of Reaper action id,
 -- abcd => ActivateNextMidiItem instead of abcd => 40833.
 --
 -- You can add your own actions. The following forms are possible:
@@ -42,7 +44,7 @@ local lib = {
 -- Foo = {"Foo1", "Foo2"}
 -- Foo = lib.foo.bar -- run a lua function
 --
--- You can specify flags for every action:
+-- You can specify flags for every action
 -- Foo = {1337, midiCommand = true}
 --
 -- User can supply repetitions for action. Multipled by "repetitions" field
@@ -51,15 +53,13 @@ local lib = {
 -- Predefined repetitions for action. Multiplied by "prefixRepetitionCount" if enabled
 -- Foo = {1337, repetitions = 100500}
 --
+-- Meta commands are commands which change Reaper state in a complex manner,
+-- so state change code is written as lua. You likely don't need this parameter
 -- Foo = {1337, metaCommand = true}
 --
 -- A (mark) function that operates on a register - a single key passed as argument
 -- Foo = {1337, registerAction = true}
 --
--- Naming conventions:
--- - A noun implies an action which selects the noun, or a movement to its position
--- - Simple verbs are usually operators, such as 'change'
--- - Longer verbs are usually commands
 ---@type Action[]
 return {
     ActivateNextMidiItem = { 40833, midiCommand = true },
@@ -749,7 +749,6 @@ return {
     TrackToggleSolo = 40281,
     TrackToggleSoloDefeat = 41199,
     TrackToggleMute = 40280,
-    TrackWithNumber = movements.trackWithNumber,
     TrimItemLeftEdge = 41305,
     TrimItemRightEdge = 41311,
     TrimSelectedNoteLeftEdgeToEditCursor = 40790,

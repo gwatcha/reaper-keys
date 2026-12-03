@@ -59,7 +59,6 @@ local global = { -- applies both to main and midi
         ["<CM-x>"] = "ShowBindingList",
         ["<ESC>"] = "Reset",
         ["<S-<ESC>>"] = "ClearTimeSelection",
-
         ["<return>"] = "StartStop",
         ["tt"] = "PlayFromTimeSelectionStart",
         ["<C-T>"] = "PlayAndSkipTimeSelection",
@@ -67,9 +66,6 @@ local global = { -- applies both to main and midi
         ["<M-T>"] = "PlayFromMouseAndSoloTrack",
         ["<C-t>"] = "PlayFromEditCursorAndSoloTrackUnderMouse",
         ["F"] = "Pause",
-
-        ["<C-<SPC>>"] = "ShowMixer", -- remove in 2.1
-
         ["."] = "RepeatLastCommand",
         ["<C-.>"] = "RepeatPenultimateAction",
         ["@"] = "PlayMacro",
@@ -98,12 +94,10 @@ local global = { -- applies both to main and midi
         ["<CM-f>"] = "MidiLearnLastTouchedFxParam",
         ["<CM-m>"] = "ModulateLastTouchedFxParam",
         ["<C-m>"] = "TapTempo",
-
         ['"'] = { "+snapshots", {
             ["j"] = "RecallNextSnapshot",
             ["k"] = "RecallPreviousSnapshot",
             ["D"] = "DeleteAllSnapshots",
-            ["t"] = "ShowSnapshotsWindow", -- remove in 2.1
             ["y"] = "CopyCurrentSnapshot",
             ["p"] = "PasteSnapshot",
             ["r"] = "RecallCurrentSnapshot",
@@ -362,26 +356,12 @@ local global = { -- applies both to main and midi
                 ["a"] = "AddTimeSignatureMarker",
                 ["e"] = "EditTimeSignatureMarker",
                 ["d"] = "DeleteTimeSignatureMarker",
-                ["s"] = "ShowTempoEnvelope" -- remove in 2.1
             } },
             ["g"] = { "+global", {
                 ["g"] = "SetGridDivision",
                 ["r"] = "ResetControlDevices",
-                [","] = "ShowPreferences", -- remove in 2.1
                 ["S"] = "UnsoloAllTracks",
-                ["s"] = { "+show/hide", { -- remove in 2.1
-                    ["x"] = "ShowRoutingMatrix",       -- remove in 2.1
-                    ["w"] = "ShowWiringDiagram",       -- remove in 2.1
-                    ["t"] = "ShowTrackManager",        -- remove in 2.1
-                    ["f"] = "ShowMonitoringFx",        -- remove in 2.1
-                    ["m"] = "ToggleShowMasterTrack",   -- remove in 2.1
-                    ["M"] = "ToggleMasterMonoStereo",  -- remove in 2.1
-                    ["r"] = "ShowRegionMarkerManager", -- remove in 2.1
-                } },
-                ["f"] = { "+fx", {
-                    ["x"] = "CloseAllFxChainsAndWindows",
-                    ["c"] = "ShowMasterFxChain", -- remove in 2.1
-                } },
+                f = "CloseAllFxChainsAndWindows",
                 ["e"] = "ToggleShowAllEnvelopeGlobal",
                 ["a"] = { "+automation", {
                     ["r"] = "SetGlobalAutomationModeTrimRead",
@@ -427,7 +407,6 @@ local main = {
         ["?"] = "MatchedTrackBackward",
         ["n"] = "NextTrackMatchForward",
         ["N"] = "NextTrackMatchBackward",
-        [":"] = "TrackWithNumber",
         ["j"] = "NextTrack",
         ["k"] = "PrevTrack",
         ["<C-b>"] = "Prev10Track",

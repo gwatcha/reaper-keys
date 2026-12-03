@@ -1,0 +1,107 @@
+In examples, &Return, &Esc, and &Space means pressing respective keys without
+typing & first.
+C-x for any x means Ctrl-x, e.g. C-m is Ctrl-m.
+M-x for any x means Alt-x, e.g. M-c is Alt-m. These two compose,
+CM-a is Ctrl-Alt-a.
+
+=Configuration
+
+If you want to add new actions, see internal/definitions/actions.lua
+If you want to add or change key bindings, see internal/definitions/bindings.lua
+If you want to change settings, see internal/definitions/config.lua
+
+=GUI
+
+Reaper keys has two graphical windows. Feedback window, visible at bottom unless
+undocked, shows current key binding and completion options as well as some
+meta-information: what macro is recorded, in what mode are you.
+
+Binding list window, opened by pressing "CM-x", shows you available key bindings
+and a way to filter them by context, mode, or action sequence.
+
+=Context
+
+There are three action contexts: Main, Midi, and Global. If an action can be
+executed only when you're in MIDI editor, it has a Midi context. An example is
+InsertNote ("a"). If an action can be executed everywhere except MIDI editor, it
+has a Main context. An example is LastTrack ("G"). If an action can be executed
+everywhere, it has a global context. An example is Pause ("F").
+
+=Mode
+
+There are three modes: Normal, Visual, and Visual Track. Each mode changes how
+actions work and compose. Normal is the default mode. Return to Normal from
+other modes by pressing &Esc. Enter Visual mode by pressing "v". Visual mode
+lets you change project's timeline items, vertical axis. Enter Visual Track mode
+by pressing "V". Visual Track mode lets you change project's tracks, horisontal
+axis.
+
+=Action sequence
+
+
+
+=Macro
+
+A macro is a sequence of actions you can record and execute. Macros are stored
+globally and persist Reaper's restart. Start recording a macro with "," followed
+by an arbitrary key (a register). Stop recording with ",". Play the macro with
+"@" followed by a register. You can prefix "@" with a number N to repeat the
+macro N times.
+
+    -- Macro a that inserts 2 midi items on selected track start
+    ,a o &Return 0 im l im ,
+    -- Play macro a
+    @a
+    -- Play macro a 2 times
+    2@a &Return
+
+=Mark
+
+A mark is a reference to a project's location. Marks are stored in the project
+file and survive Reaper restart. Store a mark with "m" followed by an arbitrary
+key (a register). This saves track selection, time selection, and edit cursor
+position.
+
+In Normal mode, this also creates a visible marker.
+In Visual mode, this also creates a visible region.
+In Visual Track mode nothing is created apart from the mark itself.
+
+"`" followed by a register restores edit cursor position.
+"'" followed by a register restores track selection.
+"~" followed by a register restores timeline selection.
+"C-'" followed by a register delets a mark.
+
+    -- Default mode is Normal, this creates a marker
+    ma
+    2l mb
+    -- Move to mark a
+    `a
+    -- Create mark c in Visual mode. This creates a visual region
+    v5l mc
+    -- Select track 2 via mark a
+    l 'a
+    -- Also select track 1
+    Vk
+    -- Restore timeline selection. This selects only track 2
+    ~a
+    -- Delete mark a
+    C-' a
+
+Controlling Reaper GUI
+Snapshots
+Notes
+FX
+Undo
+Options
+Automation and envelopes
+Freezing
+Envelopes
+Project
+MIDI
+Navigation
+ Navigating tracks
+ Navigating timeline
+Items and takes
+ Selecting items
+ Operating on takes
+Playing and recording

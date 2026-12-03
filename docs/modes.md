@@ -1,18 +1,3 @@
----
-title: Modes
-nav_order: 2
----
-
-# Modes
-{: .no_toc}
-
-#### Table of Contents
-{: .no_toc}
-1. TOC
-{:toc}
-
-Reaper-keys has multiple modes. Depending on the mode one is in, the available action sequences may change. The behaviour of action sequences may change as well.
-
 The action sequence(s) available for all modes are:
 
 | Action Sequence | Behaviour |
@@ -20,10 +5,6 @@ The action sequence(s) available for all modes are:
 | `command` | Just executes the action |
 
 ## Normal  Mode
-
-Return to normal mode via <kbd>ESC</kbd> by default.
-
-### Available Action Sequences
 
 | Action Sequence | Behaviour |
 | ---| ---|
@@ -36,8 +17,6 @@ Return to normal mode via <kbd>ESC</kbd> by default.
 
 
 ## Visual Timeline Mode
-
-Enter this mode by via <kbd>v</kbd> by default.
 
 In this mode, `timeline motion` and `timeline selection` action types extend or set the current timeline selection.
 
